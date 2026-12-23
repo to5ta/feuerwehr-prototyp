@@ -42,6 +42,10 @@ Der gelbe Pfeil zeigt zum Brand. Im gelben Kreis hält das Auto von selbst an. D
 
 Die Dateien sind klassische Skripte und werden in dieser Reihenfolge geladen. Der Einstieg zum Lesen ist die Funktion `step` in `js/spiel.js`: Sie rechnet einen Zeitschritt und wechselt zwischen den Phasen Tor, Ausrücken, Fahren, Löschen und Gelöscht.
 
-## Verwendete Software
+## Lizenz
 
-[three.js](https://threejs.org) r160, MIT-Lizenz, siehe `vendor/three-LICENSE.txt`.
+Feuerwehr-Prototyp © 2026 to5ta, lizenziert unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Der vollständige Text steht in `LICENSE`.
+
+Kurz gesagt: Nutzen, Ändern und Weitergeben sind erlaubt, wenn du to5ta als Urheber nennst, auf die Lizenz verweist und Änderungen kennzeichnest. Kommerzielle Nutzung ist nicht erlaubt. Bearbeitungen dürfen nur unter denselben Bedingungen weitergegeben werden. Maßgeblich ist der Lizenztext.
+
+Ausgenommen ist der Ordner `vendor/`: [three.js](https://threejs.org) r160 steht unter der MIT-Lizenz, siehe `vendor/three-LICENSE.txt`.
