@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feuerwehr-Prototyp</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="status">
+  <span id="solved"></span>
+  <span id="speed"></span>
+  <span id="distance"></span>
+</div>
+<div id="arrow" hidden></div>
+<div id="hint" role="status"></div>
+
+<!-- Nur auf Touch-Geräten sichtbar -->
+<div id="touch">
+  <button type="button" data-key="ArrowLeft" aria-label="Links">◀</button>
+  <button type="button" data-key="ArrowRight" aria-label="Rechts">▶</button>
+  <button type="button" data-key="Space">Tor / Wasser</button>
+  <button type="button" data-key="ArrowDown" aria-label="Zurück oder runter">▼</button>
+  <button type="button" data-key="ArrowUp" aria-label="Vor oder hoch">▲</button>
+</div>
+
+<footer>Feuerwehr-Prototyp · Version 0.1.0 · Stand 24.12.2026, 00:20</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/helfer.js"></script>
+<script src="js/eingabe.js"></script>
+<script src="js/stadt.js"></script>
+<script src="js/fahrzeug.js"></script>
+<script src="js/feuer.js"></script>
+<script src="js/spiel.js"></script>
+</body>
+</html>
