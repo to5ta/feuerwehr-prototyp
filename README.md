@@ -2,7 +2,9 @@
 
 Ein kleines 3D-Minispiel für den Browser: Tor der Feuerwache öffnen, mit dem Löschfahrzeug durch die Stadt zum Brand fahren, mit dem Wasserwerfer löschen, weiter zum nächsten Brand.
 
-Es ist ein früher, bewusst einfacher Prototyp (Version 0.1.0) ohne Ton, Levels und Speicherstand.
+Es ist ein früher, bewusst einfacher Prototyp (Version 0.2.0) ohne Ton, Levels und Speicherstand.
+
+Direkt spielen: <https://to5ta.github.io/feuerwehr-prototyp/>
 
 ## Starten
 
@@ -25,7 +27,13 @@ Danach `http://localhost:8151` öffnen.
 | Löschen | Pfeiltasten oder WASD | Wasserwerfer zielen |
 | Löschen | Leertaste halten | Wasser |
 
-Der gelbe Pfeil zeigt zum Brand. Im gelben Kreis hält das Auto von selbst an. Der Ring zeigt, wo das Wasser auftrifft; er wird grün, wenn dort ein Brandherd ist. Auf Touch-Geräten erscheinen Knöpfe am unteren Rand.
+Der gelbe Pfeil zeigt zum Brand. Im gelben Kreis hält das Auto von selbst an. Der Ring zeigt, wo das Wasser auftrifft; er wird grün, wenn dort ein Brandherd ist.
+
+Auf Handy und Tablet erscheinen beim Spielen ein Joystick rechts und ein großer Knopf links:
+
+- **Tor:** Knopf halten.
+- **Fahren:** Joystick hoch gibt Gas, runter bremst und fährt rückwärts, seitlich lenkt. Alles geht stufenlos und gleichzeitig.
+- **Löschen:** Der Joystick zielt, der Knopf spritzt.
 
 ## Aufbau
 
@@ -33,7 +41,7 @@ Der gelbe Pfeil zeigt zum Brand. Im gelben Kreis hält das Auto von selbst an. D
 | --- | --- |
 | `index.html`, `style.css` | Seite und Anzeige |
 | `js/helfer.js` | Modelle aus Grundkörpern bauen, Schilder, Zufallszahlen |
-| `js/eingabe.js` | Tastatur und Touch-Knöpfe |
+| `js/eingabe.js` | Tastatur, Joystick und Knopf für den Finger |
 | `js/stadt.js` | Straßen, Häuser, Feuerwache mit Tor, Hindernisse |
 | `js/fahrzeug.js` | Löschfahrzeug: Modell, Fahrverhalten, Zusammenstöße, Wasserwerfer |
 | `js/feuer.js` | Flammen, Rauch, Wasserstrahl und Treffer |
@@ -48,4 +56,4 @@ Feuerwehr-Prototyp © 2026 to5ta, lizenziert unter [CC BY-NC-SA 4.0](https://cre
 
 Kurz gesagt: Nutzen, Ändern und Weitergeben sind erlaubt, wenn du to5ta als Urheber nennst, auf die Lizenz verweist und Änderungen kennzeichnest. Kommerzielle Nutzung ist nicht erlaubt. Bearbeitungen dürfen nur unter denselben Bedingungen weitergegeben werden. Maßgeblich ist der Lizenztext.
 
-Ausgenommen ist der Ordner `vendor/`: [three.js](https://threejs.org) r160 steht unter der MIT-Lizenz, siehe `vendor/three-LICENSE.txt`.
+Ausgenommen ist der Ordner `vendor/`: [three.js](https://threejs.org) r160 steht unter der MIT-Lizenz, siehe `vendor/three-LICENSE.txt`. Das GitHub-Zeichen im Link ist eine Marke von GitHub.

@@ -50,9 +50,12 @@ scene.add(marker);
 
 // --- Spielzustand --------------------------------------------------------------
 const game = { phase: "gate", phaseTime: 0, clock: 0, gate: 0, solved: 0, target: { x: 0, z: 0 }, aimBase: 0 };
+// Bedienelemente für den Finger je Phase: Joystick und Beschriftung des Knopfs
+const CONTROLS = { gate: ["", "Tor öffnen"], rollout: ["drive", ""], drive: ["drive", ""], aim: ["aim", "Wasser"], done: ["", ""] };
 function enter(phase) {
   game.phase = phase;
   game.phaseTime = 0;
+  Input.show(...CONTROLS[phase]);
 }
 function distanceToTarget() {
   const c = truck.center();
@@ -179,16 +182,13 @@ function updateCamera(dt) {
 }
 
 // --- Anzeige -----------------------------------------------------------------------
-const TOUCH = matchMedia("(pointer: coarse)").matches;
-const MOVE_KEYS = TOUCH ? "Pfeile" : "Pfeiltasten oder WASD", ACTION_KEY = TOUCH ? "Mittlerer Knopf" : "Leertaste";
-
 function hintText() {
-  const left = fire.burning().length;
+  const count = fire.burning().length, left = `Noch ${count} ${count === 1 ? "Brandherd" : "Brandherde"}`;
   switch (game.phase) {
-    case "gate": return `Alarm! Tor öffnen: ${ACTION_KEY} (halten)`;
+    case "gate": return Input.touch ? "Alarm! Knopf halten: Tor öffnen" : "Alarm! Leertaste halten: Tor öffnen";
     case "rollout": return "Ausrücken!";
-    case "drive": return `Folge dem gelben Pfeil zum Brand. Fahren: ${MOVE_KEYS}`;
-    case "aim": return `Zielen: ${MOVE_KEYS}. Wasser: ${ACTION_KEY}. Noch ${left} ${left === 1 ? "Brandherd" : "Brandherde"}`;
+    case "drive": return `Folge dem gelben Pfeil zum Brand. ${Input.touch ? "Joystick hoch: Gas, runter: Bremse" : "Fahren: Pfeiltasten oder WASD"}`;
+    case "aim": return `${Input.touch ? "Zielen: Joystick. Wasser: Knopf halten" : "Zielen: Pfeiltasten oder WASD. Wasser: Leertaste"}. ${left}`;
     default: return "Feuer gelöscht! Gleich kommt der nächste Einsatz.";
   }
 }
@@ -205,6 +205,7 @@ function updateHud() {
 }
 
 // --- Start ---------------------------------------------------------------------------
+enter("gate");
 nextFire();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

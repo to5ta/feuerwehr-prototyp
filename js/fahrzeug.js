@@ -76,8 +76,8 @@ function buildTruck(scene, city) {
   // Einspurmodell: Die Hinterachse rollt, die Vorderräder geben die Kurve vor.
   function drive(dt, input) {
     const s = state, slowDown = (rate) => { s.speed = Math.sign(s.speed) * Math.max(0, Math.abs(s.speed) - rate * dt); };
-    if (input.y > 0) s.speed += (s.speed < 0 ? 16 : 8 * (1 - s.speed / TOP_SPEED)) * dt;
-    else if (input.y < 0) s.speed = Math.max(-6, s.speed - (s.speed > 0 ? 17 : 5) * dt);
+    if (input.y > 0) s.speed += (s.speed < 0 ? 16 : 8 * (1 - s.speed / TOP_SPEED)) * input.y * dt;
+    else if (input.y < 0) s.speed = Math.max(-6, s.speed + (s.speed > 0 ? 17 : 5) * input.y * dt);
     else slowDown(input.brake ? 26 : 3);
 
     const limit = 0.68 / (1 + s.speed ** 2 / 150); // schnell = weniger Einschlag
